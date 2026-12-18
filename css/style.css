@@ -1,0 +1,65 @@
+:root{--fond:#fbf4f6;--panneau:#ffffff;--trait:#eedbe1;--texte:#471b21;--doux:#7a5057;--soleil:#ea0909;--bleu:#471b21;--vert:#0fbfa2;--corail:#ea0909;--orange:#fe9202;--peche:#f5b89b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--fond);color:var(--texte);font-family:Nunito,system-ui,sans-serif;line-height:1.45}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:700;color:#fff;background:var(--soleil);border:0;border-radius:0;padding:.55rem 1rem;cursor:pointer}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--bleu);outline-offset:2px}
+.screen{max-width:1280px;margin:0 auto;padding:1.2rem}
+h1{font-size:2rem;margin:.5rem 0 1.2rem}
+#levels_list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.9rem}
+.carte-niveau{width:100%;display:flex;align-items:center;gap:.8rem;text-align:left;color:var(--texte);background:var(--panneau);border:2px solid var(--trait);padding:.9rem}
+.carte-niveau:hover{border-color:var(--soleil)}
+.carte-niveau.fait{border-color:var(--vert)}
+.num{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--soleil);color:#fff;font-weight:800}
+.coche{margin-left:auto;color:var(--vert);font-weight:800}
+/* écran de jeu : plein écran, sans cases */
+#game_screen{max-width:none;margin:0;padding:0;height:100vh;height:100dvh;display:flex;flex-direction:column}
+.header{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem}
+.header p{margin:0;font-weight:800;font-size:1.15rem}
+.game{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}
+.column_word{position:relative;min-height:0}
+#canvas_word{position:absolute;inset:0;width:100%;height:100%;display:block}
+.column_word .buttons{position:absolute;left:0;right:0;bottom:1rem;justify-content:center}
+.column_network{min-height:0;overflow-y:auto;padding:0 1.2rem .8rem}
+#canvas_network{display:block;width:100%;height:36vh;object-fit:contain}
+.buttons,.boutons{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.narration{flex:none;height:8.5rem;overflow-y:auto;border-top:1px solid var(--trait);padding:.7rem 1.2rem}
+.narration h2{margin:0 0 .2rem;font-size:1.05rem}
+.narration p{margin:0;max-width:90ch}
+fieldset{border:0;margin:.5rem 0;padding:0;min-width:0}
+#groupe-poids{display:grid;grid-template-columns:1fr 1fr;column-gap:1.5rem}
+legend{padding:0;font-weight:800;color:var(--soleil)}
+label{display:grid;grid-template-columns:1fr auto;gap:.1rem .6rem;font-size:.9rem;color:var(--doux);margin-top:.35rem}
+label input[type=range]{grid-column:1;width:100%;accent-color:var(--orange)}
+label output{grid-column:2;grid-row:2;min-width:2.8rem;text-align:right;color:var(--texte);font-weight:800}
+select{font:inherit;background:var(--fond);color:var(--texte);border:1px solid var(--trait);border-radius:0;padding:.3rem}
+#activation-info{font-size:.82rem;color:var(--doux);margin:.5rem 0 0}
+.mesures{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;margin:.6rem 0 0}
+.mesures div{text-align:center}
+.mesures dt{font-size:.7rem;color:var(--doux)} .mesures dd{margin:0;font-weight:800}
+dialog{background:var(--panneau);color:var(--texte);border:2px solid var(--soleil);border-radius:0;padding:1.4rem;max-width:420px}
+dialog::backdrop{background:rgba(5,10,20,.7)}
+dialog h2{margin-top:0}
+.barre{display:flex;flex-wrap:wrap;gap:.5rem;padding-top:.7rem}
+.barre #btn_indice{margin-left:auto}
+#current_level{margin:.6rem 0 0;font-weight:800;font-size:1.15rem}
+.narration{text-align:center;height:7rem;background:#eedbe1;border-top:3px solid var(--soleil)}
+.narration h2{color:var(--soleil)}
+.narration p{margin:0 auto;font-size:1.05rem}
+@media(max-width:860px){
+  #game_screen{height:auto}
+  .game{grid-template-columns:1fr;grid-template-rows:auto}
+  .column_word{height:60vh}
+  .column_network{overflow:visible}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+button{border-radius:8px}
+#btn_break{background:var(--vert);color:var(--texte)}
+#btn_reset,#btn_indice{background:var(--orange);color:var(--texte)}
+#btn_all_levels{background:var(--peche);color:var(--texte)}
+.narration{display:flex;align-items:center;gap:1rem;border-top-color:var(--orange)}
+.narration .texte{flex:1;max-height:100%;overflow-y:auto}
+.narration button{flex:none}
